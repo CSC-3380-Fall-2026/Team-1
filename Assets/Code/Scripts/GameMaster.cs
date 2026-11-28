@@ -28,7 +28,7 @@ public class GameMaster : NetworkBehaviour
     }
 
     // The current state of the game. Currently only used to deny new players when not in Lobby state.
-    public GameState CurrentGameState {get; private set;}
+    public NetworkVariable<GameState> CurrentGameState = new NetworkVariable<GameState>(writePerm: NetworkVariableWritePermission.Server);
 
     // The title of the course currently being played.
     // When this value is changed, CurrentCourse will be updated to reflect that.
@@ -587,6 +587,10 @@ public class GameMaster : NetworkBehaviour
     /// <param name="newName">The value CurrentCourseName now has.</param>
     void HandleCurrentCourseNameValueChanged(FixedString64Bytes oldName, FixedString64Bytes newName)
     {
+        // Input validation
+        if (newName == string.Empty || newName == null)
+            return;
+
         // Sets _currentCourse to the first in the LocalGameData's courses list found with the same name.
         foreach(Course course in LocalGameData.Instance.Courses)
         {
@@ -609,6 +613,26 @@ public class GameMaster : NetworkBehaviour
     }
 
     /// <summary>
+    /// Resets the GameMaster to the state expected when starting a lobby.
+    /// </summary>
+    [Rpc(SendTo.Everyone)]
+    public void InitializeNewGameStateRPC()
+    {
+        // Only the host should reset network variables.
+        if (IsHost || IsServer)
+        {
+            CurrentPlayerTurn.Value = 0;
+            CurrentGameState.Value = GameState.Lobby;
+            CurrentCourseName.Value = string.Empty;
+        }
+
+        // Client-managed variables.
+        _balls.Clear();
+        PlayerResultRecords.Clear();
+        _currentHoleID = 0;
+    }
+
+    /// <summary>
     /// Begins the course. Handles prerequisites and state changes.
     /// </summary>
     public void StartCourse()
@@ -617,7 +641,7 @@ public class GameMaster : NetworkBehaviour
         NetworkManager.SceneManager.LoadScene(CurrentCourse.Holes[0].Map.name, LoadSceneMode.Single);
 
         // Needed to let the LobbyManager know to not let new clients in, only reconnections.
-        CurrentGameState = GameState.Game;
+        CurrentGameState.Value = GameState.Game;
 
         // Non-ball network objects need to be identified so they can change ownership as player turns change.
         PopulateListWithObjectsToSwitchOwner();
@@ -690,7 +714,7 @@ public class GameMaster : NetworkBehaviour
         // Lets the base class do what it wants in this scenario beforehand.
         base.OnNetworkSpawn();
 
-        HandleCurrentCourseNameValueChanged(default(FixedString64Bytes), CurrentCourseName.Value);
+        HandleCurrentCourseNameValueChanged(default, CurrentCourseName.Value);
     }
 
     /// <summary>

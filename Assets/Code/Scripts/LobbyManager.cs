@@ -109,7 +109,7 @@ public class LobbyManager : MonoBehaviour
         string playerGUID = System.Text.Encoding.ASCII.GetString(approvalRequest.Payload);
 
         // Determines whether to deny the connection based on if the round is ongoing and the client is a new or returning player.
-        if (GameMaster.Instance != null && GameMaster.Instance.CurrentGameState != GameMaster.GameState.Lobby)
+        if (GameMaster.Instance != null && GameMaster.Instance.CurrentGameState.Value != GameMaster.GameState.Lobby)
         {
             // If a player in the players list has the same GUID as the connecting client, the client is reconnecting.
             bool foundPlayerWithGUID = false;
@@ -175,7 +175,7 @@ public class LobbyManager : MonoBehaviour
         }
 
         // If the disconnection happened mid-lobby, remove all the client's players.
-        if (GameMaster.Instance.CurrentGameState == GameMaster.GameState.Lobby)
+        if (GameMaster.Instance.CurrentGameState.Value == GameMaster.GameState.Lobby)
             GameMaster.Instance.RemoveAllPlayersWithClientID(clientID);
     }
 
