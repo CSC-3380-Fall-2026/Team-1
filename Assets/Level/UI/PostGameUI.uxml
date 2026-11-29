@@ -26,6 +26,7 @@
         </ui:VisualElement>
         <ui:VisualElement name="ButtonsContainer" style="flex-grow: 1; flex-direction: row; justify-content: space-around; min-width: 75%; max-width: 75%; min-height: 15%; max-height: 15%; align-self: center; position: absolute; bottom: 5%;">
             <ui:Button text="Main Menu" name="MainMenuButton" style="min-width: 25%; max-width: 25%;"/>
+            <ui:Button text="Back to Lobby&#10;" name="LobbyButton" style="min-width: 25%; max-width: 25%;"/>
             <ui:Button text="Send Scores to&#10;Leaderboard" name="SendToLeaderboardButton" style="min-width: 25%; max-width: 25%;"/>
         </ui:VisualElement>
     </ui:VisualElement>
