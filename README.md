@@ -17,41 +17,58 @@ ChronoShot is a fast-paced, 2D arcade-style golf game designed for PC and mobile
 - Linux
 - Windows
 # Important Links
-Kanban Board: https://github.com/orgs/CSC-3380-Fall-2026/projects/12/views/1 \
+Kanban Board: [GitHub Projects](https://github.com/orgs/CSC-3380-Fall-2026/projects/12/views/1) \
 Designs: [link]\
 Styles Guide(s): [C#](https://google.github.io/styleguide/csharp-style.html), [SQL](https://www.sqlstyle.guide/)\
 A [web server](https://github.com/isometrc/ChronoShot-WebServer.git) is needed to provide an api for the game client to communicate with the leaderboard.
 
-# How to Run Dev and Test Environment
+# How to Run Dev and Test Environment and Build an Executable
 
 ## Dependencies
-- List all dependencies here
-- Don't forget to include versions
+- Git
+- Unity Editor v6000.3.24f1
+
 ### Downloading Dependencies
-Describe where to download the dependencies here. Some will likely require a web download. Provide links here. For IDE extensions, make sure your project works with the free version of them, and detail which IDE(s) these are available in. 
+- Git
+  - [Download Git.](https://git-scm.com/install/)
+  - Install Git.
+- Unity
+  - Download [Unity Hub.](https://unity.com/download)
+  - From Unity Hub, install editor version 6.000.3 LTS.
 
-## Commands
-Describe how the commands and process to launch the project on the main branch in such a way that anyone working on the project knows how to check the affects of any code they add.
+## Opening the Project in the Editor
+1. Clone the repository to a preferred location.
+  ```sh
+  git clone https://github.com/CSC-3380-Fall-2026/Team-1.git
+  ```
+2. Open Unity Hub.
+3. Click on the 'Add' dropdown and select 'Add project from disk.'
+4. Open the cloned repository.
+5. Click on the project in Unity Hub to open it in the Unity Editor.
 
-```sh
-Example terminal command syntax
-```
+## Building the Project as an Executable
+### 1. Clone the repository to a preferred location
+  ```sh
+  git clone https://github.com/CSC-3380-Fall-2026/Team-1.git
+  ```
 
-It is very common in these sections to see code in peculiar boxes to help them stand out. Check the markdown section of the Project Specifications to see how to add more / customize these.
+### 2. Make a folder where the game's executable will be stored.
+  ```sh
+  mkdir ChronoShot
+  ```
 
-```python
-def code_highlight_example(m: int, m: float, s: str) -> str:
-	return s + str(n*m)
-```
+### 3. Build the project using the headless Unity Editor.
+  #### Windows
+  ```bat
+  "Path\To\Unity\Editor\Unity.exe" -quit -batchmode -buildWindows64Player "%cd%\ChronoShot\ChronoShot.exe" -projectPath "%cd%\Team-1" -logfile build.log
+  ```
+  #### MacOS
+  ```sh
+  /Path/To/Unity/Editor/Unity -quit -batchmode -buildOSXUniversalPlayer ./ChronoShot/ChronoShot.app -projectPath ./Team-1 -logfile build.log
+  ```
+  #### Linux
+  ```sh
+  /Path/To/Unity/Editor/Unity -quit -batchmode -buildLinux64Player ./ChronoShot/ChronoShot -projectPath ./Team-1 -logfile build.log
+  ```
 
-```java
-public static void main(String[] args){
-	System.out.println("Hello, World!");
-}
-```
-
-```c#
-static void Main(){
-	Console.WriteLine("Hello, World!");
-}
-```
+### 4. Run the ChronoShot application in the ChronoShot folder.
