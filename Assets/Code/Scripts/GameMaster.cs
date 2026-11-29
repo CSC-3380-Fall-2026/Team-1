@@ -425,7 +425,7 @@ public class GameMaster : NetworkBehaviour
         }
 
         // Loads the scene associated with the next hole.
-        NetworkManager.SceneManager.LoadScene(_currentHole.Map.name, LoadSceneMode.Single);
+        NetworkManager.SceneManager.LoadScene(_currentHole.MapName, LoadSceneMode.Single);
     }
 
     /// <summary>
@@ -638,7 +638,7 @@ public class GameMaster : NetworkBehaviour
     public void StartCourse()
     {
         // Changes the scene to that of the first hole of the course for all clients.
-        NetworkManager.SceneManager.LoadScene(CurrentCourse.Holes[0].Map.name, LoadSceneMode.Single);
+        NetworkManager.SceneManager.LoadScene(CurrentCourse.Holes[0].MapName, LoadSceneMode.Single);
 
         // Needed to let the LobbyManager know to not let new clients in, only reconnections.
         CurrentGameState.Value = GameState.Game;
