@@ -46,24 +46,28 @@ Styles Guide(s): [C#](https://google.github.io/styleguide/csharp-style.html), [S
 5. Click on the project in Unity Hub to open it in the Unity Editor.
 
 ## Building the Project as an Executable
-1. Clone the repository to a preferred location
+### 1. Clone the repository to a preferred location
   ```sh
   git clone https://github.com/CSC-3380-Fall-2026/Team-1.git
   ```
-2. Make a folder where the game's executable will be stored.
+
+### 2. Make a folder where the game's executable will be stored.
   ```sh
   mkdir ChronoShot
   ```
-3. Build the project using the headless Unity Editor.
-  ### Windows
+
+### 3. Build the project using the headless Unity Editor.
+  #### Windows
   ```bat
   "Path\To\Unity\Editor\Unity.exe" -quit -batchmode -buildWindows64Player "%cd%\ChronoShot\ChronoShot.exe" -projectPath "%cd%\Team-1" -logfile build.log
   ```
-  ### MacOS
+  #### MacOS
   ```sh
   /Path/To/Unity/Editor/Unity -quit -batchmode -buildOSXUniversalPlayer ./ChronoShot/ChronoShot.app -projectPath ./Team-1 -logfile build.log
   ```
-  ### Linux
+  #### Linux
   ```sh
   /Path/To/Unity/Editor/Unity -quit -batchmode -buildLinux64Player ./ChronoShot/ChronoShot -projectPath ./Team-1 -logfile build.log
   ```
+
+### 4. Run the ChronoShot application in the ChronoShot folder.
