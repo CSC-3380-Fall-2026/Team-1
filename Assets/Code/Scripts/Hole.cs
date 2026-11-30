@@ -1,4 +1,3 @@
-using UnityEditor;
 using UnityEngine;
 
 /// <summary>
@@ -8,7 +7,7 @@ using UnityEngine;
 public class Hole : ScriptableObject
 {
     // The scene containing the layout of the hole.
-    public SceneAsset Map;
+    public string MapName;
 
     // The baseline score value that is decreased by the factor amount per shot.
     public float BaseScore = 100000f;

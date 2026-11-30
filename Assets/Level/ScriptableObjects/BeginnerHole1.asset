@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 01e215a1f9bb0cf4e80eaec25f4232b3, type: 3}
   m_Name: BeginnerHole1
   m_EditorClassIdentifier: ChronoShot::Hole
-  Map: {fileID: 102900000, guid: 681227bbe401a44baa28f9ea81fbf3c8, type: 3}
+  MapName: BeginnerHole1
   BaseScore: 100000
   ShotCountScoreFactor: 0.9
   TimeSpentScoreFactor: 0.99

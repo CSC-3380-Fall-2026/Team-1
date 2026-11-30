@@ -49,6 +49,7 @@ public class LobbyUIManager : MonoBehaviour
 
             // Links the disconnect button to disconnect functionality.
             Button disconnectButton = disconnectButtonContainer.Query<Button>("DisconnectButton");
+            disconnectButton.UnregisterCallback<ClickEvent>(HandleDisconnectButtonClicked);
             disconnectButton.RegisterCallback<ClickEvent>(HandleDisconnectButtonClicked);
 
             // Hides the course-selection dropdown menu and registers change event handler
@@ -62,17 +63,21 @@ public class LobbyUIManager : MonoBehaviour
         {
             // Registers the course selection dropdown field's change event handler
             DropdownField courseSelectDropdownField = _UIDocumentComponent.rootVisualElement.Query<DropdownField>("CourseSelectDropdownField");
+            courseSelectDropdownField.UnregisterValueChangedCallback(HandleCourseSelectionChanged);
             courseSelectDropdownField.RegisterValueChangedCallback(HandleCourseSelectionChanged);
         }
 
         // General button function registry.
         Button addPlayerProfileButton = _UIDocumentComponent.rootVisualElement.Query<Button>("AddPlayerProfileButton");
+        addPlayerProfileButton.UnregisterCallback<ClickEvent>(HandleAddPlayerProfileButtonClicked);
         addPlayerProfileButton.RegisterCallback<ClickEvent>(HandleAddPlayerProfileButtonClicked);
 
         Button startGameButton = _UIDocumentComponent.rootVisualElement.Query<Button>("StartGameButton");
+        startGameButton.UnregisterCallback<ClickEvent>(HandleStartGameButtonClicked);
         startGameButton.RegisterCallback<ClickEvent>(HandleStartGameButtonClicked);
 
         Button exitGameButton = _UIDocumentComponent.rootVisualElement.Query<Button>("ExitGameButton");
+        exitGameButton.UnregisterCallback<ClickEvent>(HandleDisconnectButtonClicked);
         exitGameButton.RegisterCallback<ClickEvent>(HandleDisconnectButtonClicked);
 
         // Hides the clients list if the game is in singleplayer mode.
