@@ -66,8 +66,7 @@ public class GameMaster : MonoBehaviour
     /// <param name="startFromIndex">Only spawn points on or after this index on the list will be considered.</param>
     public void ResetBall(GameObject ballToBeReset, GameObject[] resetLocationObjects, bool removeStatusEffects = true, int startFromIndex = 0)
     {
-        // When we add a ball status component, reset its status effects.
-        if (removeStatusEffects);
+        // TODO: Reset status effects when the BallStatus component is implemented.
 
         // This will be set to the location of the first free reset location provided.
         Vector2 resetLocation = Vector2.zero;
@@ -159,7 +158,7 @@ public class GameMaster : MonoBehaviour
     /// </summary>
     /// <param name="shotCount">The number of shots made before reaching the goal.</param>
     /// <returns>The score calculated given the number of shots and the current hole's values.</returns>
-    float CalculateScore(int shotCount, float timeSpent)
+    public float CalculateScore(int shotCount, float timeSpent)
     {
         return (float)(_currentHole.BaseScore *
             Mathf.Pow(_currentHole.ShotCountScoreFactor, shotCount) *

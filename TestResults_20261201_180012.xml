@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="7" result="Failed(Child)" total="7" passed="6" failed="1" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-01 23:59:11Z" end-time="2026-12-01 23:59:11Z" duration="0.0043974">
+  <test-suite type="TestSuite" id="1057" name="Team-1" fullname="Team-1" runstate="Runnable" testcasecount="37" result="Failed" site="Child" start-time="2026-12-01 23:59:11Z" end-time="2026-12-01 23:59:11Z" duration="0.004397" total="7" passed="6" failed="1" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="1046" name="Tests.dll" fullname="/Users/danielm/Documents/GitHub/Team-1/Team1/Library/ScriptAssemblies/Tests.dll" runstate="Runnable" testcasecount="37" result="Failed" site="Child" start-time="2026-12-01 23:59:11Z" end-time="2026-12-01 23:59:11Z" duration="0.002187" total="7" passed="6" failed="1" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="24664" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestFixture" id="1038" name="TurnSystemTest" fullname="TurnSystemTest" classname="TurnSystemTest" runstate="Runnable" testcasecount="7" result="Failed" site="Child" start-time="2026-12-01 23:59:11Z" end-time="2026-12-01 23:59:11Z" duration="0.001943" total="7" passed="6" failed="1" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-case id="1039" name="FirstPlayerSelectAtBeginningOfTurn" fullname="TurnSystemTest.FirstPlayerSelectAtBeginningOfTurn" methodname="FirstPlayerSelectAtBeginningOfTurn" classname="TurnSystemTest" runstate="Runnable" seed="385947529" result="Passed" start-time="2026-12-01 23:59:11Z" end-time="2026-12-01 23:59:11Z" duration="0.000299" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1041" name="NextPlayerTurnBeginsAfterCurrentTurnEnds" fullname="TurnSystemTest.NextPlayerTurnBeginsAfterCurrentTurnEnds" methodname="NextPlayerTurnBeginsAfterCurrentTurnEnds" classname="TurnSystemTest" runstate="Runnable" seed="1504327495" result="Passed" start-time="2026-12-01 23:59:11Z" end-time="2026-12-01 23:59:11Z" duration="0.000125" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1040" name="OnlyCurrentPlayerBallCanTakeAction" fullname="TurnSystemTest.OnlyCurrentPlayerBallCanTakeAction" methodname="OnlyCurrentPlayerBallCanTakeAction" classname="TurnSystemTest" runstate="Runnable" seed="933086710" result="Passed" start-time="2026-12-01 23:59:11Z" end-time="2026-12-01 23:59:11Z" duration="0.000096" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1043" name="PlayerAtGoalIsSkipped" fullname="TurnSystemTest.PlayerAtGoalIsSkipped" methodname="PlayerAtGoalIsSkipped" classname="TurnSystemTest" runstate="Runnable" seed="604214199" result="Passed" start-time="2026-12-01 23:59:11Z" end-time="2026-12-01 23:59:11Z" duration="0.000089" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1045" name="SystemRecognizesWhenAllPlayersReachedGoal" fullname="TurnSystemTest.SystemRecognizesWhenAllPlayersReachedGoal" methodname="SystemRecognizesWhenAllPlayersReachedGoal" classname="TurnSystemTest" runstate="Runnable" seed="811150190" result="Failed" start-time="2026-12-01 23:59:11Z" end-time="2026-12-01 23:59:11Z" duration="0.000493" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <failure>
+            <message><![CDATA[Expected log did not appear: [Warning] No balls are active.
+If not all have reached goal, something is wrong.]]></message>
+          </failure>
+          <output><![CDATA[No course is assigned. Unable to load the next hole.
+]]></output>
+        </test-case>
+        <test-case id="1042" name="TurnCyclebackToFirstPlayer" fullname="TurnSystemTest.TurnCyclebackToFirstPlayer" methodname="TurnCyclebackToFirstPlayer" classname="TurnSystemTest" runstate="Runnable" seed="109441780" result="Passed" start-time="2026-12-01 23:59:11Z" end-time="2026-12-01 23:59:11Z" duration="0.000086" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1044" name="TurnProgressionContinuesWhenPlayerIsSkipped" fullname="TurnSystemTest.TurnProgressionContinuesWhenPlayerIsSkipped" methodname="TurnProgressionContinuesWhenPlayerIsSkipped" classname="TurnSystemTest" runstate="Runnable" seed="1708546753" result="Passed" start-time="2026-12-01 23:59:11Z" end-time="2026-12-01 23:59:11Z" duration="0.000090" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[Saving results to: /Users/danielm/Library/Application Support/DefaultCompany/Team-1/TestResults.xml
+]]></output>
+        </test-case>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>
