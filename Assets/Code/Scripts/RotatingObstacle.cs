@@ -12,6 +12,8 @@ public class RotatingObstacle : NetworkBehaviour
     [SerializeField] bool _clockwise = true;
     [SerializeField] bool _rotateAroundCenter = true;
     [SerializeField] Transform _customPivot;
+    [SerializeField, Tooltip("Rotate in place without changing the object's position.")]
+    private bool _rotateInPlaceOnly = false;
 
     private Rigidbody2D _rigidbody2D;
     private Vector2 _rotationPoint;
@@ -47,6 +49,13 @@ public class RotatingObstacle : NetworkBehaviour
 
         float direction = _clockwise ? -1f : 1f;
         float angle = direction * _rotationSpeed * Time.fixedDeltaTime;
+
+        // This will rotate without interfering with the moving platform's position
+        if (_rotateInPlaceOnly)
+        {
+            _rigidbody2D.MoveRotation(_rigidbody2D.rotation + angle); 
+            return;
+        }
 
         Vector2 offset = _rigidbody2D.position - _rotationPoint;
         Vector2 rotatedOffset = Quaternion.Euler(0f, 0f, angle) * offset;
