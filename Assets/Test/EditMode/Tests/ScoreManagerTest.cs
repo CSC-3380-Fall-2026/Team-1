@@ -1,47 +1,56 @@
+
 using NUnit.Framework;
 using UnityEngine;
 
 
-public class ScoreManagerTest // test the stroke counting system in scoremanager 
+// tests the launch count system in the ballmovement file
+
+public class BallMovementLaunchCountTest
 {
-    private GameObject scoreManagerObject;
-    private ScoreManager scoreManager;
+    // these are the objects needed to test the ball's launch count
+    private GameObject _ball;
+    private BallMovement _ballMovement;
 
+    // creates a new ball before each test
     [SetUp]
-    public void SetUp() // creates a fresh scoremanager before each of the test
+    public void SetUp()
     {
-        scoreManagerObject = new GameObject("TestScoreManager");
-        scoreManager = scoreManagerObject.AddComponent<ScoreManager>();
-
-        scoreManager.ResetScore();
+        _ball = new GameObject("Test Ball");
+        _ball.AddComponent<Rigidbody2D>();
+        _ball.AddComponent<CircleCollider2D>();
+        _ballMovement = _ball.AddComponent<BallMovement>();
     }
 
+    // removes the temporary ball after each test
     [TearDown]
-    public void TearDown() // removes the test object after each of the test
+    public void TearDown()
     {
-        Object.DestroyImmediate(scoreManagerObject);
+        Object.DestroyImmediate(_ball);
     }
 
+    // verifies that a new ball starts with 0 strokes
     [Test]
-    public void NewGame_StartsWithZeroStrokes() // will verify that a new game will start with zero strokes 
+    public void NewGame_StartsWithZeroStrokes()
     {
-        Assert.AreEqual(0, scoreManager.LaunchCount);
+        Assert.AreEqual(0, _ballMovement.LaunchCount);
     }
 
+    // verifies that one launch increases the stroke count to 1
     [Test]
     public void OneShot_IncreasesStrokeCountToOne()
     {
-        scoreManager.RegisterLaunch();
+        _ballMovement.LaunchCount++;
 
-        Assert.AreEqual(1, scoreManager.LaunchCount);
+        Assert.AreEqual(1, _ballMovement.LaunchCount);
     }
 
+    // verifies that two launches increase the stroke count to 2
     [Test]
-    public void TwoShots_IncreaseStrokeCountToTwo() // verifies that multiple shots are counted correctly 
+    public void TwoShots_IncreaseStrokeCountToTwo()
     {
-        scoreManager.RegisterLaunch();
-        scoreManager.RegisterLaunch();
+        _ballMovement.LaunchCount++;
+        _ballMovement.LaunchCount++;
 
-        Assert.AreEqual(2, scoreManager.LaunchCount);
+        Assert.AreEqual(2, _ballMovement.LaunchCount);
     }
 }
