@@ -15,7 +15,7 @@ MonoBehaviour:
   CourseName: 
   Holes:
   - {fileID: 11400000, guid: 653f38d08fb7d4546a4b10409e4e3848, type: 2}
-  - {fileID: 0}
+  - {fileID: 11400000, guid: e9b4376227e8dc24a91387430f188ca1, type: 2}
   - {fileID: 0}
   CoursePreviewImages: []
   CourseDescription: The Extreme Course introduces a combination of hazards
