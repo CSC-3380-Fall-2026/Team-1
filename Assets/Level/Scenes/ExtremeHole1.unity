@@ -44446,6 +44446,10 @@ PrefabInstance:
       value: Left Castle Foudation
       objectReference: {fileID: 0}
     - target: {fileID: 1484158658822506184, guid: e270b638d1e828c4e889d2c2e7a5ce46, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 1484158658822506184, guid: e270b638d1e828c4e889d2c2e7a5ce46, type: 3}
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
@@ -73161,7 +73165,7 @@ Transform:
   m_GameObject: {fileID: 1144541878}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 73.51, y: -17.0367, z: -35}
+  m_LocalPosition: {x: 70.98, y: -17.0367, z: -35}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -114093,7 +114097,7 @@ Transform:
   m_GameObject: {fileID: 1755572321}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 28.57, y: -50.25, z: -10}
+  m_LocalPosition: {x: 236.13, y: 14.59, z: -10}
   m_LocalScale: {x: 0.7286, y: 0.7093, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

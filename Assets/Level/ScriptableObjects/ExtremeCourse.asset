@@ -12,12 +12,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5a1325f807cf3434aa5f4feab51b7673, type: 3}
   m_Name: ExtremeCourse
   m_EditorClassIdentifier: ChronoShot::Course
-  CourseName: 
+  CourseName: Extreme Course
   Holes:
   - {fileID: 11400000, guid: 653f38d08fb7d4546a4b10409e4e3848, type: 2}
   - {fileID: 11400000, guid: e9b4376227e8dc24a91387430f188ca1, type: 2}
   - {fileID: 11400000, guid: 8eb8fda02bb974a0e82b1ca2ed3b3065, type: 2}
-  CoursePreviewImages: []
+  CoursePreviewImages:
+  - {fileID: 2800000, guid: b47690ad66cb742c8be267e7cb75d8a0, type: 3}
+  - {fileID: 2800000, guid: 1903c5b3eac344633b3c31916af86fb8, type: 3}
+  - {fileID: 2800000, guid: c3de6fe178ad846d58798812359afac8, type: 3}
+  - {fileID: 2800000, guid: 0be008e5a9c254929945e1e1ce7b4b04, type: 3}
+  - {fileID: 2800000, guid: b0e04372a6b9b4cc9b7eb9ad2b9ebfcf, type: 3}
+  - {fileID: 2800000, guid: fd913130d3cab4484b7b7ba72b6be468, type: 3}
+  - {fileID: 2800000, guid: 9efd87d1b58324e958e5c78e8e2e08e2, type: 3}
+  - {fileID: 2800000, guid: 1a858d3fae340463580f9970aa3304b6, type: 3}
   CourseDescription: The Extreme Course introduces a combination of hazards
   MaxPlayers: 4
   Difficulty: 1
