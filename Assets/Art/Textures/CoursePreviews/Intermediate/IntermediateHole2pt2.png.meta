@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: b0e04372a6b9b4cc9b7eb9ad2b9ebfcf
+guid: 4f0dc2cba258e437dab0e3ac89ebdeb8
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -366185742634131414
-    second: ExtremeHole2pt1_0
+      213: 4584838938307188926
+    second: IntermediateHole2pt2_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -96,17 +96,43 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: ExtremeHole2pt1_0
+      name: IntermediateHole2pt2_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
         width: 2024
-        height: 1484
+        height: 1490
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -115,8 +141,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: a20ea78d10c0beaf0800000000000000
-      internalID: -366185742634131414
+      spriteID: eb8dd2e09be90af30800000000000000
+      internalID: 4584838938307188926
       vertices: []
       indices: 
       edges: []
@@ -135,7 +161,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      ExtremeHole2pt1_0: -366185742634131414
+      IntermediateHole2pt2_0: 4584838938307188926
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

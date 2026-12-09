@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Unity.Collections;
 using Unity.Netcode;
 using UnityEngine;
@@ -408,6 +409,35 @@ public class LobbyUIManager : MonoBehaviour
     void HandlePlayerListChangedEvent(NetworkListEvent<Player> networkListEvent)
     {
         ConstructPlayersListUI();
+        DetermineWhetherCanStartGame();
+    }
+
+    /// <summary>
+    /// Enables/Disables the start game button based on whether or not every connected client has added at least one player.
+    /// </summary>
+    void DetermineWhetherCanStartGame()
+    {
+        Button startGameButton = _UIDocumentComponent.rootVisualElement.Query<Button>("StartGameButton");
+
+        bool allowStartGame = false;
+        int clientCount = NetworkManager.Singleton.ConnectedClients.Count;
+        List<int> clientsWithPlayersFound = new List<int>(clientCount);
+
+        // If there are as many unique client IDs found in the players list as there are connected clients, each client has
+        // added at least one player.
+        foreach (Player player in GameMaster.Instance.Players)
+        {
+            if (!clientsWithPlayersFound.Contains((int)player.PlayerClientID))
+                clientsWithPlayersFound.Add((int)player.PlayerClientID);
+
+            if (clientsWithPlayersFound.Count >= clientCount)
+            {
+                allowStartGame = true;
+                break;
+            }
+        }
+
+        startGameButton.SetEnabled(allowStartGame);
     }
 
     /// <summary>

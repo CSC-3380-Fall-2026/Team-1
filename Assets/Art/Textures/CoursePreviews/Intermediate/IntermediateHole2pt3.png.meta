@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: b5c56ef0204114f4ab9f727be92c6d75
+guid: b8cb01eaca7c14063a0f0d89a8d03f10
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -5833756760137324138
-    second: BeginnerHole1pt2_0
+      213: -5234769726082335502
+    second: IntermediateHole2pt3_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -96,17 +96,43 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: BeginnerHole1pt2_0
+      name: IntermediateHole2pt3_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 1264
-        height: 848
+        width: 2028
+        height: 1478
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -115,8 +141,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 6992bfd92255a0fa0800000000000000
-      internalID: -5833756760137324138
+      spriteID: 2fcb4eb4bac5a57b0800000000000000
+      internalID: -5234769726082335502
       vertices: []
       indices: 
       edges: []
@@ -135,7 +161,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      BeginnerHole1pt2_0: -5833756760137324138
+      IntermediateHole2pt3_0: -5234769726082335502
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
