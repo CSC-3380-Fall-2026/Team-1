@@ -58,17 +58,20 @@ A [web server](https://github.com/isometrc/ChronoShot-WebServer.git) is needed t
   ```
 
 ### 3. Build the project using the headless Unity Editor.
+
+Run the following commands from the directory containing the Team-1 and ChronoShot folders, not from inside the Team-1 folder. Replace the Unity Editor path with the actual installation path on your computer.
+
   #### Windows
   ```bat
-  "Path\To\Unity\Editor\Unity.exe" -quit -batchmode -buildWindows64Player "%cd%\ChronoShot\ChronoShot.exe" -projectPath "%cd%\Team-1" -logfile build.log
+  "Path\To\Unity\Editor\Unity.exe" -quit -batchmode -buildWindows64Player "%cd%\ChronoShot\ChronoShot.exe" -projectPath "%cd%\Team-1" -logfile "%cd%\build.log"
   ```
   #### MacOS
   ```sh
-  /Path/To/Unity/Editor/Unity -quit -batchmode -buildOSXUniversalPlayer ./ChronoShot/ChronoShot.app -projectPath ./Team-1 -logfile build.log
+  "/Path/To/Unity/Editor/Unity" -quit -batchmode -buildOSXUniversalPlayer "$(pwd)/ChronoShot/ChronoShot.app" -projectPath "$(pwd)/Team-1" -logfile "$(pwd)/build.log"
   ```
   #### Linux
   ```sh
-  /Path/To/Unity/Editor/Unity -quit -batchmode -buildLinux64Player ./ChronoShot/ChronoShot -projectPath ./Team-1 -logfile build.log
+  "/Path/To/Unity/Editor/Unity" -quit -batchmode -buildLinux64Player "$(pwd)/ChronoShot/ChronoShot" -projectPath "$(pwd)/Team-1" -logfile "$(pwd)/build.log"
   ```
 
 ### 4. Run the ChronoShot application in the ChronoShot folder.
