@@ -21,6 +21,8 @@ public class TurnSystemTest
     BallState _ballState2;
     Player _player1;
     Player _player2;
+    Course _course;
+    Hole _hole;
 
     /// <summary>
     /// This creates the GameMaster, players, and balls used for each turn 
@@ -79,6 +81,18 @@ public class TurnSystemTest
 
         _ballMovement1.enabled = true;
         _ballMovement2.enabled = false;
+
+        // Creates a course with one hole for testing
+        _hole = ScriptableObject.CreateInstance<Hole>();
+        _course = ScriptableObject.CreateInstance<Course>();
+        _course.Holes = new Hole[] { _hole };
+
+ // Assigns the test course to the GameMaster
+    FieldInfo courseField = typeof(GameMaster).GetField(
+    "_currentCourse", BindingFlags.NonPublic | BindingFlags.Instance
+);
+
+courseField.SetValue(_gameMaster, _course);
     }
 
     /// <summary>
@@ -163,16 +177,32 @@ public class TurnSystemTest
     /// </summary>
     [Test]
     public void SystemRecognizesWhenAllPlayersReachedGoal()
-    {
-        _ball1.SetActive(false);
-        _ball2.SetActive(false);
+{
+    _ball1.SetActive(false);
+    _ball2.SetActive(false);
 
-        LogAssert.Expect(
-            LogType.Warning,
-            "No balls are active.\nIf not all have reached goal, something is wrong."
-        );
+    LogAssert.Expect(
+        LogType.Log,
+        "All players have completed the course."
+    );
 
-        _gameMaster.NextTurn();
-    }
-    
+    _gameMaster.NextTurn();
 }
+    /// <summary>
+    /// Removes temporary test objects after each test
+    /// </summary>
+    [TearDown]
+    public void TearDown()
+{
+    Object.DestroyImmediate(_gameMasterObject);
+    Object.DestroyImmediate(_ball1);
+    Object.DestroyImmediate(_ball2);
+    Object.DestroyImmediate(_player1);
+    Object.DestroyImmediate(_player2);
+    Object.DestroyImmediate(_course);
+    Object.DestroyImmediate(_hole);
+}
+
+
+}
+
