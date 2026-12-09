@@ -28,6 +28,8 @@ MonoBehaviour:
   - {fileID: 2800000, guid: 8ba4710a7e1e942979f831544d44fddd, type: 3}
   - {fileID: 2800000, guid: 0da8429613666470f8d5348e19a08446, type: 3}
   - {fileID: 2800000, guid: 4748cacb46e9649d5a4499fab778f69a, type: 3}
-  CourseDescription: More challenging.
+  CourseDescription: The Intermediate Course challenges players with more complex
+    terrain, moving platforms, and strategically placed obstacles. Players must demonstrate
+    greater precision, timing, and strategic thinking to navigate each hole successfully.
   MaxPlayers: 4
-  Difficulty: 3
+  Difficulty: 5

@@ -26,6 +26,9 @@ MonoBehaviour:
   - {fileID: 2800000, guid: fd913130d3cab4484b7b7ba72b6be468, type: 3}
   - {fileID: 2800000, guid: 9efd87d1b58324e958e5c78e8e2e08e2, type: 3}
   - {fileID: 2800000, guid: 1a858d3fae340463580f9970aa3304b6, type: 3}
-  CourseDescription: The Extreme Course introduces a combination of hazards
+  CourseDescription: Designed for experienced players, the Extreme Course features
+    challenging terrain, dangerous hazards, rotating obstacles, and unpredictable
+    moving platforms. Players must master their shot control, timing, and ChronoShot
+    abilities to overcome the game's most demanding holes.
   MaxPlayers: 4
-  Difficulty: 6
+  Difficulty: 8
