@@ -95,7 +95,6 @@ public class GameMaster : NetworkBehaviour
     public void ResetBallRPC(int ballToBeResetID, int[] resetLocationObjectsIndices, bool removeStatusEffects = true, int startFromIndex = 0)
     {
         // When we add a ball status component, reset its status effects.
-        if (removeStatusEffects);
 
         // This will be set to the location of the first free reset location provided.
         Vector2 resetLocation = Vector2.zero;

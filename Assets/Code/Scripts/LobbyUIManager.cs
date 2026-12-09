@@ -113,6 +113,10 @@ public class LobbyUIManager : MonoBehaviour
         ConstructPlayerProfilesListUI();
         ConstructCourseSelectionListUI();
         ConstructCourseInfoUI();
+
+        // Ugly, but it's possible that a client joins a lobby with max players and would be allowed to add another.
+        // It would be better to call this as part of some other construction process.
+        DetermineWhetherCanAddPlayerProfile();
     }
 
     /// <summary>
@@ -419,6 +423,7 @@ public class LobbyUIManager : MonoBehaviour
     {
         ConstructPlayersListUI();
         DetermineWhetherCanStartGame();
+        DetermineWhetherCanAddPlayerProfile();
     }
 
     /// <summary>
@@ -447,6 +452,17 @@ public class LobbyUIManager : MonoBehaviour
         }
 
         startGameButton.SetEnabled(allowStartGame);
+    }
+
+    /// <summary>
+    /// Disables the add player profile button if the maximum number of players for the course have been added.
+    /// </summary>
+    void DetermineWhetherCanAddPlayerProfile()
+    {
+        bool maxPlayersReached = GameMaster.Instance.Players.Count >= GameMaster.Instance.CurrentCourse.MaxPlayers;
+
+        Button addPlayerProfileButton = _UIDocumentComponent.rootVisualElement.Query<Button>("AddPlayerProfileButton");
+        addPlayerProfileButton.SetEnabled(!maxPlayersReached);
     }
 
     /// <summary>
