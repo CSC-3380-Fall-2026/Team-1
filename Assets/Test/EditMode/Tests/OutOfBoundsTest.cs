@@ -1,49 +1,77 @@
 using System.Collections;
 using NUnit.Framework;
 using UnityEngine;
-
+using System.Reflection;
 
 public class OutOfBoundsTests
 {
+    // our test objects
     private GameObject gameMasterObject;
     private GameObject outOfBoundsObject;
     private GameObject resetPoint;
+    private GameObject holeDataObject;
     private GameObject ball;
     private OutOfBounds outOfBounds;
+
+    //  physics settings
     private float originalTimeScale;
     private float originalFixedDeltaTime;
 
+    // create objects needed for each test
     [SetUp]
     public void SetUp()
     {
         originalTimeScale = Time.timeScale;
         originalFixedDeltaTime = Time.fixedDeltaTime;
 
-                    // creates the game master and prevent its normal startup spawning
-        gameMasterObject = new GameObject("Test GameMaster");
-        GameMaster gameMaster = gameMasterObject.AddComponent<GameMaster>();
-        gameMaster.enabled = false;
+    gameMasterObject = Object.Instantiate(
+    Resources.Load<GameObject>("GameMaster")
+) ;
 
-                // create the reset point
-        resetPoint = new GameObject("Test Reset Point");
-        resetPoint.transform.position = new Vector2(5f, 5f);
-        resetPoint.AddComponent<CircleCollider2D>();
+    GameMaster gameMaster = gameMasterObject.GetComponent<GameMaster>();
+    gameMaster.enabled = false; 
 
-                // create the out of bounds object
+        // manually initialize the game master singleton
+        typeof(GameMaster)
+        .GetMethod("Awake", BindingFlags.NonPublic | BindingFlags.Instance)
+        .Invoke(gameMaster, null);
+
+        // load the reset point prefab
+        resetPoint = Object.Instantiate(
+        Resources.Load<GameObject>("Reset Point")
+    );
+
+    resetPoint.transform.position = new Vector2(5f, 5f);
+
+        // initialize holedata and assign the reset location
+        holeDataObject = new GameObject("Test Hole Data");
+        HoleData holeData = holeDataObject.AddComponent<HoleData>();
+
+        typeof(HoleData)
+            .GetMethod("Awake", BindingFlags.NonPublic | BindingFlags.Instance)
+            .Invoke(holeData, null);
+
+        holeData.ResetLocationObjects = new GameObject[] { resetPoint };
+
+        // create the out of bounds object
         outOfBoundsObject = new GameObject("Test Out Of Bounds");
         outOfBounds = outOfBoundsObject.AddComponent<OutOfBounds>();
-        outOfBounds.ResetPoints = new GameObject[] { resetPoint };
 
-             // ball is created
+        // use reset point id 0
+        typeof(OutOfBounds)
+            .GetField("_resetPointsIDs", BindingFlags.NonPublic | BindingFlags.Instance)
+            .SetValue(outOfBounds, new int[] { 0 });
+
+        // create the test ball
         ball = new GameObject("Test Ball");
         ball.tag = "Ball";
         ball.AddComponent<CircleCollider2D>();
         ball.AddComponent<Rigidbody2D>();
 
-        
         gameMaster.ResetObstructionLayers = 0;
     }
 
+    // restore settings and remove test objects
     [TearDown]
     public void TearDown()
     {
@@ -56,21 +84,29 @@ public class OutOfBoundsTests
         if (resetPoint != null)
             Object.DestroyImmediate(resetPoint);
 
+        if (holeDataObject != null)
+            Object.DestroyImmediate(holeDataObject);
+
         if (outOfBoundsObject != null)
             Object.DestroyImmediate(outOfBoundsObject);
 
         if (gameMasterObject != null)
             Object.DestroyImmediate(gameMasterObject);
 
-        
+        // reset singletons between tests
         typeof(GameMaster)
+            .GetProperty("Instance")
+            .GetSetMethod(true)
+            .Invoke(null, new object[] { null });
+
+        typeof(HoleData)
             .GetProperty("Instance")
             .GetSetMethod(true)
             .Invoke(null, new object[] { null });
     }
 
-    
-    private void TriggerOutOfBounds(Collider2D collider) // helper to invoke the existing private trigger function
+    // simulate the out of bounds trigger
+    private void TriggerOutOfBounds(Collider2D collider)
     {
         MethodInfo triggerMethod = typeof(OutOfBounds).GetMethod(
             "OnTriggerEnter2D",
@@ -82,6 +118,7 @@ public class OutOfBoundsTests
         triggerMethod.Invoke(outOfBounds, new object[] { collider });
     }
 
+    // check that a ball is moved to the reset point
     [Test]
     public void BallEnteringOutOfBoundsIsReset()
     {
@@ -96,6 +133,7 @@ public class OutOfBoundsTests
         );
     }
 
+    // check that objects without the ball tag are not reset
     [Test]
     public void NonBallObjectIsNotReset()
     {
@@ -116,6 +154,7 @@ public class OutOfBoundsTests
         Object.DestroyImmediate(otherObject);
     }
 
+    // check that resetting a ball clears its velocity
     [Test]
     public void ResetBallClearsVelocity()
     {
@@ -139,6 +178,7 @@ public class OutOfBoundsTests
         );
     }
 
+    // check that repeated triggers do not cause errors
     [Test]
     public void RepeatedOutOfBoundsEventsDoNotThrowErrors()
     {

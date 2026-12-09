@@ -1,26 +1,37 @@
+
 using UnityEngine;
 
 /// <summary>
-/// Handles objects passing through its trigger area, as they are considered out of bounds.
+/// Handles objects passing through its trigger area
 /// </summary>
 public class OutOfBounds : MonoBehaviour
 {
-    // A list of possible locations to send any ball that enters this object's area.
-    [Tooltip("Objects whose locations are candidates for the reset location.")]
-    public GameObject[] ResetPoints;
+    // ids of the reset locations this out of bounds area can use
+    [Tooltip("IDs of the reset locations available to this out-of-bounds area.")]
+    [SerializeField]
+    private int[] _resetPointsIDs;
 
-    /// <summary>
-    /// Called when an object on any of the callback layers enters this object's trigger area (the collider).
-    /// Currently resets any balls it encounters.
-    /// </summary>
-    /// <param name="objectCollider">The collider component of the object that made contact with this object's trigger area.</param>
+    // called when another collider enters this trigger area
     void OnTriggerEnter2D(Collider2D objectCollider)
     {
-        // Only balls will be reset in this way, so can check for tag more specifically, not any object on a given range of layers.
-        if (objectCollider.tag == "Ball")
+        // only reset objects tagged as ball
+        if (objectCollider.CompareTag("Ball"))
         {
-            // Resets the ball to the location of the first of the available given reset points.
-            GameMaster.Instance.ResetBall(objectCollider.gameObject, ResetPoints);
+            // create an array to hold the actual reset point gameobjects
+            GameObject[] resetLocations = new GameObject[_resetPointsIDs.Length];
+
+            // use each id to find its matching reset location in holedata
+            for (int i = 0; i < _resetPointsIDs.Length; i++)
+            {
+                resetLocations[i] =
+                    HoleData.Instance.ResetLocationObjects[_resetPointsIDs[i]];
+            }
+
+            // reset the ball using the selected reset locations
+            GameMaster.Instance.ResetBall(
+                objectCollider.gameObject,
+                resetLocations
+            );
         }
     }
 }
