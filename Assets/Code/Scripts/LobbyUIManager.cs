@@ -327,6 +327,9 @@ public class LobbyUIManager : MonoBehaviour
 
         // The elements in the dropdown field were added in the same order as the courses in the LocalGameData's courses list.
         GameMaster.Instance.SetCourse(LocalGameData.Instance.Courses[courseSelectDropdownField.index]);
+
+        // It is possible that the new course has a lower player limit than the previous, so more players than limit already added.
+        DetermineWhetherCanStartGame();
     }
 
     /// <summary>
@@ -427,13 +430,16 @@ public class LobbyUIManager : MonoBehaviour
     }
 
     /// <summary>
-    /// Enables/Disables the start game button based on whether or not every connected client has added at least one player.
+    /// Enables/Disables the start game button based on:
+    ///     whether or not every connected client has added at least one player.
+    ///     whether there are more players than the course's cap.
     /// </summary>
     void DetermineWhetherCanStartGame()
     {
         Button startGameButton = _UIDocumentComponent.rootVisualElement.Query<Button>("StartGameButton");
 
-        bool allowStartGame = false;
+        // Prevent starting the game if not every client has added a player.
+        bool allClientsAddedPlayer = false;
         int clientCount = NetworkManager.Singleton.ConnectedClients.Count;
         List<int> clientsWithPlayersFound = new List<int>(clientCount);
 
@@ -446,12 +452,15 @@ public class LobbyUIManager : MonoBehaviour
 
             if (clientsWithPlayersFound.Count >= clientCount)
             {
-                allowStartGame = true;
+                allClientsAddedPlayer = true;
                 break;
             }
         }
 
-        startGameButton.SetEnabled(allowStartGame);
+        // Prevent starting the game if there are more players than the course's cap.
+        bool notOverPlayersThanCourseLimit = GameMaster.Instance.Players.Count <= GameMaster.Instance.CurrentCourse.MaxPlayers;
+
+        startGameButton.SetEnabled(allClientsAddedPlayer && notOverPlayersThanCourseLimit);
     }
 
     /// <summary>
