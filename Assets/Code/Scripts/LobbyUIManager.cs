@@ -113,6 +113,10 @@ public class LobbyUIManager : MonoBehaviour
         ConstructPlayerProfilesListUI();
         ConstructCourseSelectionListUI();
         ConstructCourseInfoUI();
+
+        // Ugly, but it's possible that a client joins a lobby with max players and would be allowed to add another.
+        // It would be better to call this as part of some other construction process.
+        DetermineWhetherCanAddPlayerProfile();
     }
 
     /// <summary>
@@ -323,6 +327,9 @@ public class LobbyUIManager : MonoBehaviour
 
         // The elements in the dropdown field were added in the same order as the courses in the LocalGameData's courses list.
         GameMaster.Instance.SetCourse(LocalGameData.Instance.Courses[courseSelectDropdownField.index]);
+
+        // It is possible that the new course has a lower player limit than the previous, so more players than limit already added.
+        DetermineWhetherCanStartGame();
     }
 
     /// <summary>
@@ -419,16 +426,20 @@ public class LobbyUIManager : MonoBehaviour
     {
         ConstructPlayersListUI();
         DetermineWhetherCanStartGame();
+        DetermineWhetherCanAddPlayerProfile();
     }
 
     /// <summary>
-    /// Enables/Disables the start game button based on whether or not every connected client has added at least one player.
+    /// Enables/Disables the start game button based on:
+    ///     whether or not every connected client has added at least one player.
+    ///     whether there are more players than the course's cap.
     /// </summary>
     void DetermineWhetherCanStartGame()
     {
         Button startGameButton = _UIDocumentComponent.rootVisualElement.Query<Button>("StartGameButton");
 
-        bool allowStartGame = false;
+        // Prevent starting the game if not every client has added a player.
+        bool allClientsAddedPlayer = false;
         int clientCount = NetworkManager.Singleton.ConnectedClients.Count;
         List<int> clientsWithPlayersFound = new List<int>(clientCount);
 
@@ -441,12 +452,26 @@ public class LobbyUIManager : MonoBehaviour
 
             if (clientsWithPlayersFound.Count >= clientCount)
             {
-                allowStartGame = true;
+                allClientsAddedPlayer = true;
                 break;
             }
         }
 
-        startGameButton.SetEnabled(allowStartGame);
+        // Prevent starting the game if there are more players than the course's cap.
+        bool notOverPlayersThanCourseLimit = GameMaster.Instance.Players.Count <= GameMaster.Instance.CurrentCourse.MaxPlayers;
+
+        startGameButton.SetEnabled(allClientsAddedPlayer && notOverPlayersThanCourseLimit);
+    }
+
+    /// <summary>
+    /// Disables the add player profile button if the maximum number of players for the course have been added.
+    /// </summary>
+    void DetermineWhetherCanAddPlayerProfile()
+    {
+        bool maxPlayersReached = GameMaster.Instance.Players.Count >= GameMaster.Instance.CurrentCourse.MaxPlayers;
+
+        Button addPlayerProfileButton = _UIDocumentComponent.rootVisualElement.Query<Button>("AddPlayerProfileButton");
+        addPlayerProfileButton.SetEnabled(!maxPlayersReached);
     }
 
     /// <summary>
