@@ -63352,7 +63352,7 @@ Transform:
   m_GameObject: {fileID: 896972326}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 361.7, y: 83.4, z: 3}
+  m_LocalPosition: {x: -3.03, y: -1.26, z: 3}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -80117,6 +80117,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   ShowTopMostFoldoutHeaderGroup: 1
+  CurrentGameState:
+    UpdateTraits:
+      MinSecondsBetweenUpdates: 0
+      MaxSecondsBetweenUpdates: 0
+    m_InternalValue: 0
   CurrentCourseName:
     UpdateTraits:
       MinSecondsBetweenUpdates: 0
@@ -116821,7 +116826,7 @@ Transform:
   m_GameObject: {fileID: 1851287306}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 186.1401, y: -54.2347, z: -9.4733}
+  m_LocalPosition: {x: 366, y: 83.87, z: -9.4733}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

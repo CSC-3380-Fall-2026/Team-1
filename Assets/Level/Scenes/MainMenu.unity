@@ -129,7 +129,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2788681372737056520, guid: 61e0c74b67846cc49a3d413d84ab35b1, type: 3}
       propertyPath: Courses.Array.size
-      value: 2
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 2788681372737056520, guid: 61e0c74b67846cc49a3d413d84ab35b1, type: 3}
       propertyPath: 'Courses.Array.data[0]'
@@ -137,6 +137,14 @@ PrefabInstance:
       objectReference: {fileID: 11400000, guid: 581df15eed084417db08475e17deb143, type: 2}
     - target: {fileID: 2788681372737056520, guid: 61e0c74b67846cc49a3d413d84ab35b1, type: 3}
       propertyPath: 'Courses.Array.data[1]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 249c7e9324d8a4ea7881e345766d0714, type: 2}
+    - target: {fileID: 2788681372737056520, guid: 61e0c74b67846cc49a3d413d84ab35b1, type: 3}
+      propertyPath: 'Courses.Array.data[2]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 7361ea85972ee4b398ad3b7bd063f530, type: 2}
+    - target: {fileID: 2788681372737056520, guid: 61e0c74b67846cc49a3d413d84ab35b1, type: 3}
+      propertyPath: 'Courses.Array.data[3]'
       value: 
       objectReference: {fileID: 11400000, guid: d2a5c11b0027b7a4e9b4fb333c38cf99, type: 2}
     - target: {fileID: 3695376931789218996, guid: 61e0c74b67846cc49a3d413d84ab35b1, type: 3}

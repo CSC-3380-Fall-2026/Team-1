@@ -17,7 +17,13 @@ MonoBehaviour:
   - {fileID: 11400000, guid: fb1574a1034844d01aff90fd9fec1af7, type: 2}
   - {fileID: 11400000, guid: 96596c12fae688249819591932c448ba, type: 2}
   - {fileID: 11400000, guid: 37bcfe20bb5924e0295864c938d4ff19, type: 2}
-  CoursePreviewImages: []
+  CoursePreviewImages:
+  - {fileID: 2800000, guid: 2e55a2e73a1a047f3800da3279f3ae24, type: 3}
+  - {fileID: 2800000, guid: b5c56ef0204114f4ab9f727be92c6d75, type: 3}
+  - {fileID: 2800000, guid: 636e843c32ed543a38e54b5796eff1e9, type: 3}
+  - {fileID: 2800000, guid: b729c66ec14bd4061a7e9bae5ab4ac6c, type: 3}
+  - {fileID: 2800000, guid: d95e7f9b4737341878ca7de06ddbef8e, type: 3}
+  - {fileID: 2800000, guid: 4591a29720dba453f89bba6e5757f582, type: 3}
   CourseDescription: 'Real simple and easy to manage. '
   MaxPlayers: 4
   Difficulty: 1
