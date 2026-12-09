@@ -265,7 +265,7 @@ public class LobbyUIManager : MonoBehaviour
     /// </summary>
     /// <param name="oldCourseName">The name of the previous course selected.</param>
     /// <param name="newCourseName">The name of the now-current course selected.</param>
-    void ConstructCourseInfoUI(FixedString64Bytes oldCourseName = default(FixedString64Bytes), FixedString64Bytes newCourseName = default(FixedString64Bytes))
+    void ConstructCourseInfoUI(FixedString64Bytes oldCourseName = default, FixedString64Bytes newCourseName = default)
     {
         // Sets the course name label (only seen by client) to the host's selected course.
         if (!NetworkManager.Singleton.IsHost)
@@ -275,22 +275,31 @@ public class LobbyUIManager : MonoBehaviour
         }
 
         // Adds the course's image previews to the UI.
-        // Needs changing to ensure images are of the correct size and dimensions.
         ScrollView coursePreviewImagesScrollView = _UIDocumentComponent.rootVisualElement.Query<ScrollView>("CoursePreviewImagesScrollView");
         coursePreviewImagesScrollView.Clear();
 
         foreach (Texture2D previewImageTexture in GameMaster.Instance.CurrentCourse.CoursePreviewImages)
         {
-            Image previewImage = new Image();
+            Image previewImage = new Image() {image = previewImageTexture};
 
-            previewImage.image = previewImageTexture;
+            // Would be nicer to have padding only on internal images (not the ones at the edges).
+            previewImage.style.paddingRight = 10;
+
+            // By default, every image's width is auto, meaning expanding to the maximum possible width.
+            // A scrollview's max width is extremely large (max possible scrollable width).
+            // Can't change via UI editor, so have to manually update here every time the image is resized.
+            previewImage.RegisterCallback<GeometryChangedEvent>((geometryChangedEventInfo) =>
+            {
+                // THE CAST IS NOT REDUNDANT!!!!!!!!!!!
+                // Dividing two ints truncates the result, even if the result is stored in a float.
+                float imageAspectRatio = (float)previewImageTexture.width / (float)previewImageTexture.height;
+
+                // The resolved height is the actual height on the screen.
+                previewImage.style.height = coursePreviewImagesScrollView.contentViewport.resolvedStyle.height;
+                previewImage.style.width = previewImage.resolvedStyle.height * imageAspectRatio;
+            });
+
             coursePreviewImagesScrollView.Add(previewImage);
-
-            // This probably stretches the image vertically, rather than maintaining aspect ratio.
-            // Needs better solution.
-            StyleLength previewImageStyleLength = new StyleLength();
-            previewImageStyleLength.value = Length.Percent(100);
-            previewImage.style.height = previewImageStyleLength;
         }
 
         // Updates the UI, adding the course's description.
