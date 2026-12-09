@@ -1,110 +1,64 @@
-using NUnit.Framework;
 using UnityEngine;
 
-
-public class ChronoShotControllerTests
+/// <summary>
+/// Controls the activation and usage of ChronoShot.
+/// Allows the player to activate slow motion while the ball is airborne.
+/// </summary>
+public class ChronoShotController : MonoBehaviour
 {
-    private GameObject _testObject;
+    // Maximum number of ChronoShot activations allowed
+    public int MaxActivations = 3;
+
+    // Tracks how many times ChronoShot has been activated
+    public int ActivationCount { get; private set; }
+
+    // Tracks whether ChronoShot is currently active
+    public bool IsActive { get; private set; }
+
+    // Reference to the ball's movement component
     private BallMovement _ballMovement;
-    private ChronoShotController _chronoShotController;
 
-    [SetUp]
-    public void SetUp()
+    private void Awake()
     {
-        _testObject = new GameObject("ChronoShotTest");
-
-        
-        _testObject.AddComponent<Rigidbody2D>();
-        _ballMovement = _testObject.AddComponent<BallMovement>();  // this BallMovement needs a Rigidbody2D, so it is added first
-        _chronoShotController = _testObject.AddComponent<ChronoShotController>();
-
-        _ballMovement.CurrentGroundState = BallMovement.GroundState.Airborne;
-        _chronoShotController.MaxActivations = 3;
+        // Get the BallMovement component attached to this GameObject
+        _ballMovement = GetComponent<BallMovement>();
     }
 
-    [TearDown]
-    public void TearDown()
+    public bool TryActivate()
     {
-        Object.DestroyImmediate(_testObject);
-    }
-
-    // verified ChronoShot can activate while the ball is airborne.
-    
-    [Test]
-    public void TryActivate_AirborneBall_ActivatesChronoShot()
-    {
-        bool result = _chronoShotController.TryActivate();
-
-        Assert.IsTrue(result);
-        Assert.IsTrue(_chronoShotController.IsActive);
-    }
-
-    [Test]
-    public void TryActivate_GroundedBall_DoesNotActivateChronoShot()
-    {
-        _ballMovement.CurrentGroundState = BallMovement.GroundState.Grounded;
-
-        bool result = _chronoShotController.TryActivate();
-
-        Assert.IsFalse(result);
-        Assert.IsFalse(_chronoShotController.IsActive);
-        Assert.AreEqual(0, _chronoShotController.ActivationCount);
-    }
-
-    [Test]
-    public void TryActivate_SuccessfulActivation_TracksUsage()
-    {
-        _chronoShotController.TryActivate();
-        Assert.AreEqual(1, _chronoShotController.ActivationCount);
-
-        _chronoShotController.EndChronoShot();
-
-        _chronoShotController.TryActivate();
-        Assert.AreEqual(2, _chronoShotController.ActivationCount);
-    }
-
-    [Test]
-    public void TryActivate_ActivationLimitReached_PreventsFurtherActivation() // verifies the activation once the limit has been reached
-    {
-        for (int i = 0; i < _chronoShotController.MaxActivations; i++)
+        // Prevent activation if ChronoShot is already active
+        // or the activation limit has been reached
+        if (IsActive || ActivationCount >= MaxActivations)
         {
-            bool result = _chronoShotController.TryActivate();
-
-            Assert.IsTrue(result);
-
-            _chronoShotController.EndChronoShot();
+            return false;
         }
 
-        bool finalResult = _chronoShotController.TryActivate();
+        // ChronoShot can only activate while the ball is airborne
+        if (_ballMovement == null ||
+            _ballMovement.CurrentGroundState != BallMovement.GroundState.Airborne)
+        {
+            return false;
+        }
 
-        Assert.IsFalse(finalResult);
-        Assert.AreEqual(3, _chronoShotController.ActivationCount);
+        // Record the successful activation
+        ActivationCount++;
+        IsActive = true;
+
+        return true;
     }
 
-    [Test]
-    public void ResetActivations_UsedActivations_RestoresAvailability() // this will verify the activations will reset 
+    public void EndChronoShot()
     {
-        _chronoShotController.TryActivate();
-        _chronoShotController.EndChronoShot();
-
-        _chronoShotController.ResetActivations();
-
-        Assert.AreEqual(0, _chronoShotController.ActivationCount);
-
-        bool result = _chronoShotController.TryActivate();
-
-        Assert.IsTrue(result);
-        Assert.IsTrue(_chronoShotController.IsActive);
+        // Stop the current ChronoShot activation
+         IsActive = false;
     }
 
-    [Test]
-    public void TryActivate_AlreadyActive_DoesNotCountTwice() // verifies chronoshot that is currently running, cant be activated
-    {
-        _chronoShotController.TryActivate();
+        public void ResetActivations()
+{
+        // Reset the activation counter
+        ActivationCount = 0;
 
-        bool secondResult = _chronoShotController.TryActivate();
-
-        Assert.IsFalse(secondResult);
-        Assert.AreEqual(1, _chronoShotController.ActivationCount);
-    }
+         // Make ChronoShot available again
+        IsActive = false;
+}   
 }
