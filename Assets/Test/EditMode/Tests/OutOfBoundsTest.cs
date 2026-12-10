@@ -1,8 +1,13 @@
+
 using System.Collections;
 using NUnit.Framework;
 using UnityEngine;
 using System.Reflection;
 
+/// <summary>
+/// Tests the OutOfBounds system to verify that balls are reset correctly
+/// when they leave the playable area.
+/// </summary>
 public class OutOfBoundsTests
 {
     // our test objects
@@ -13,35 +18,38 @@ public class OutOfBoundsTests
     private GameObject ball;
     private OutOfBounds outOfBounds;
 
-    //  physics settings
+    // physics settings
     private float originalTimeScale;
     private float originalFixedDeltaTime;
 
-    // create objects needed for each test
+    /// <summary>
+    /// Creates and initializes the GameMaster, HoleData, reset point,
+    /// OutOfBounds object, and test ball needed for each test.
+    /// </summary>
     [SetUp]
     public void SetUp()
     {
         originalTimeScale = Time.timeScale;
         originalFixedDeltaTime = Time.fixedDeltaTime;
 
-    gameMasterObject = Object.Instantiate(
-    Resources.Load<GameObject>("GameMaster")
-) ;
+        gameMasterObject = Object.Instantiate(
+            Resources.Load<GameObject>("GameMaster")
+        );
 
-    GameMaster gameMaster = gameMasterObject.GetComponent<GameMaster>();
-    gameMaster.enabled = false; 
+        GameMaster gameMaster = gameMasterObject.GetComponent<GameMaster>();
+        gameMaster.enabled = false;
 
         // manually initialize the game master singleton
         typeof(GameMaster)
-        .GetMethod("Awake", BindingFlags.NonPublic | BindingFlags.Instance)
-        .Invoke(gameMaster, null);
+            .GetMethod("Awake", BindingFlags.NonPublic | BindingFlags.Instance)
+            .Invoke(gameMaster, null);
 
         // load the reset point prefab
         resetPoint = Object.Instantiate(
-        Resources.Load<GameObject>("Reset Point")
-    );
+            Resources.Load<GameObject>("Reset Point")
+        );
 
-    resetPoint.transform.position = new Vector2(5f, 5f);
+        resetPoint.transform.position = new Vector2(5f, 5f);
 
         // initialize holedata and assign the reset location
         holeDataObject = new GameObject("Test Hole Data");
@@ -71,7 +79,10 @@ public class OutOfBoundsTests
         gameMaster.ResetObstructionLayers = 0;
     }
 
-    // restore settings and remove test objects
+    /// <summary>
+    /// Restores the original physics settings, destroys the test objects,
+    /// and resets the GameMaster and HoleData singletons after each test.
+    /// </summary>
     [TearDown]
     public void TearDown()
     {
@@ -105,7 +116,10 @@ public class OutOfBoundsTests
             .Invoke(null, new object[] { null });
     }
 
-    // simulate the out of bounds trigger
+    /// <summary>
+    /// Finds and invokes the private OutOfBounds trigger method
+    /// to simulate a collider entering the out-of-bounds area.
+    /// </summary>
     private void TriggerOutOfBounds(Collider2D collider)
     {
         MethodInfo triggerMethod = typeof(OutOfBounds).GetMethod(
@@ -118,7 +132,10 @@ public class OutOfBoundsTests
         triggerMethod.Invoke(outOfBounds, new object[] { collider });
     }
 
-    // check that a ball is moved to the reset point
+    /// <summary>
+    /// Tests that a ball entering the out-of-bounds area
+    /// is moved to the designated reset point.
+    /// </summary>
     [Test]
     public void BallEnteringOutOfBoundsIsReset()
     {
@@ -133,7 +150,10 @@ public class OutOfBoundsTests
         );
     }
 
-    // check that objects without the ball tag are not reset
+    /// <summary>
+    /// Tests that an object without the Ball tag
+    /// is not moved to the reset point.
+    /// </summary>
     [Test]
     public void NonBallObjectIsNotReset()
     {
@@ -154,7 +174,10 @@ public class OutOfBoundsTests
         Object.DestroyImmediate(otherObject);
     }
 
-    // check that resetting a ball clears its velocity
+    /// <summary>
+    /// Tests that resetting a ball clears its linear
+    /// and angular velocity.
+    /// </summary>
     [Test]
     public void ResetBallClearsVelocity()
     {
@@ -178,7 +201,10 @@ public class OutOfBoundsTests
         );
     }
 
-    // check that repeated triggers do not cause errors
+    /// <summary>
+    /// Tests that repeatedly triggering the out-of-bounds event
+    /// does not cause errors and continues to reset the ball correctly.
+    /// </summary>
     [Test]
     public void RepeatedOutOfBoundsEventsDoNotThrowErrors()
     {
