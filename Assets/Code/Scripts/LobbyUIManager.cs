@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Unity.Collections;
 using Unity.Netcode;
 using UnityEngine;
@@ -112,6 +113,10 @@ public class LobbyUIManager : MonoBehaviour
         ConstructPlayerProfilesListUI();
         ConstructCourseSelectionListUI();
         ConstructCourseInfoUI();
+
+        // Ugly, but it's possible that a client joins a lobby with max players and would be allowed to add another.
+        // It would be better to call this as part of some other construction process.
+        DetermineWhetherCanAddPlayerProfile();
     }
 
     /// <summary>
@@ -264,7 +269,7 @@ public class LobbyUIManager : MonoBehaviour
     /// </summary>
     /// <param name="oldCourseName">The name of the previous course selected.</param>
     /// <param name="newCourseName">The name of the now-current course selected.</param>
-    void ConstructCourseInfoUI(FixedString64Bytes oldCourseName = default(FixedString64Bytes), FixedString64Bytes newCourseName = default(FixedString64Bytes))
+    void ConstructCourseInfoUI(FixedString64Bytes oldCourseName = default, FixedString64Bytes newCourseName = default)
     {
         // Sets the course name label (only seen by client) to the host's selected course.
         if (!NetworkManager.Singleton.IsHost)
@@ -274,22 +279,31 @@ public class LobbyUIManager : MonoBehaviour
         }
 
         // Adds the course's image previews to the UI.
-        // Needs changing to ensure images are of the correct size and dimensions.
         ScrollView coursePreviewImagesScrollView = _UIDocumentComponent.rootVisualElement.Query<ScrollView>("CoursePreviewImagesScrollView");
         coursePreviewImagesScrollView.Clear();
 
         foreach (Texture2D previewImageTexture in GameMaster.Instance.CurrentCourse.CoursePreviewImages)
         {
-            Image previewImage = new Image();
+            Image previewImage = new Image() {image = previewImageTexture};
 
-            previewImage.image = previewImageTexture;
+            // Would be nicer to have padding only on internal images (not the ones at the edges).
+            previewImage.style.paddingRight = 10;
+
+            // By default, every image's width is auto, meaning expanding to the maximum possible width.
+            // A scrollview's max width is extremely large (max possible scrollable width).
+            // Can't change via UI editor, so have to manually update here every time the image is resized.
+            previewImage.RegisterCallback<GeometryChangedEvent>((geometryChangedEventInfo) =>
+            {
+                // THE CAST IS NOT REDUNDANT!!!!!!!!!!!
+                // Dividing two ints truncates the result, even if the result is stored in a float.
+                float imageAspectRatio = (float)previewImageTexture.width / (float)previewImageTexture.height;
+
+                // The resolved height is the actual height on the screen.
+                previewImage.style.height = coursePreviewImagesScrollView.contentViewport.resolvedStyle.height;
+                previewImage.style.width = previewImage.resolvedStyle.height * imageAspectRatio;
+            });
+
             coursePreviewImagesScrollView.Add(previewImage);
-
-            // This probably stretches the image vertically, rather than maintaining aspect ratio.
-            // Needs better solution.
-            StyleLength previewImageStyleLength = new StyleLength();
-            previewImageStyleLength.value = Length.Percent(100);
-            previewImage.style.height = previewImageStyleLength;
         }
 
         // Updates the UI, adding the course's description.
@@ -313,6 +327,9 @@ public class LobbyUIManager : MonoBehaviour
 
         // The elements in the dropdown field were added in the same order as the courses in the LocalGameData's courses list.
         GameMaster.Instance.SetCourse(LocalGameData.Instance.Courses[courseSelectDropdownField.index]);
+
+        // It is possible that the new course has a lower player limit than the previous, so more players than limit already added.
+        DetermineWhetherCanStartGame();
     }
 
     /// <summary>
@@ -408,6 +425,53 @@ public class LobbyUIManager : MonoBehaviour
     void HandlePlayerListChangedEvent(NetworkListEvent<Player> networkListEvent)
     {
         ConstructPlayersListUI();
+        DetermineWhetherCanStartGame();
+        DetermineWhetherCanAddPlayerProfile();
+    }
+
+    /// <summary>
+    /// Enables/Disables the start game button based on:
+    ///     whether or not every connected client has added at least one player.
+    ///     whether there are more players than the course's cap.
+    /// </summary>
+    void DetermineWhetherCanStartGame()
+    {
+        Button startGameButton = _UIDocumentComponent.rootVisualElement.Query<Button>("StartGameButton");
+
+        // Prevent starting the game if not every client has added a player.
+        bool allClientsAddedPlayer = false;
+        int clientCount = NetworkManager.Singleton.ConnectedClients.Count;
+        List<int> clientsWithPlayersFound = new List<int>(clientCount);
+
+        // If there are as many unique client IDs found in the players list as there are connected clients, each client has
+        // added at least one player.
+        foreach (Player player in GameMaster.Instance.Players)
+        {
+            if (!clientsWithPlayersFound.Contains((int)player.PlayerClientID))
+                clientsWithPlayersFound.Add((int)player.PlayerClientID);
+
+            if (clientsWithPlayersFound.Count >= clientCount)
+            {
+                allClientsAddedPlayer = true;
+                break;
+            }
+        }
+
+        // Prevent starting the game if there are more players than the course's cap.
+        bool notOverPlayersThanCourseLimit = GameMaster.Instance.Players.Count <= GameMaster.Instance.CurrentCourse.MaxPlayers;
+
+        startGameButton.SetEnabled(allClientsAddedPlayer && notOverPlayersThanCourseLimit);
+    }
+
+    /// <summary>
+    /// Disables the add player profile button if the maximum number of players for the course have been added.
+    /// </summary>
+    void DetermineWhetherCanAddPlayerProfile()
+    {
+        bool maxPlayersReached = GameMaster.Instance.Players.Count >= GameMaster.Instance.CurrentCourse.MaxPlayers;
+
+        Button addPlayerProfileButton = _UIDocumentComponent.rootVisualElement.Query<Button>("AddPlayerProfileButton");
+        addPlayerProfileButton.SetEnabled(!maxPlayersReached);
     }
 
     /// <summary>

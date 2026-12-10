@@ -44,7 +44,8 @@ public class MovingPlatform : NetworkBehaviour
 
         // Sets the initial position and rotation to that of the first point on the list.
         transform.position = _currentTargetPoint.PointObjectTransform.position;
-        transform.rotation = _currentTargetPoint.PointObjectTransform.rotation;
+        if (_currentTargetPoint.RotationMode != TargetPoint.TargetPointRotationMode.NoRotation)
+            transform.rotation = _currentTargetPoint.PointObjectTransform.rotation;
 
         // Performs necessary setup to change the target to the next one on the list.
         SwitchTargetToNextPoint();
@@ -68,7 +69,7 @@ public class MovingPlatform : NetworkBehaviour
         if ((Vector2)transform.position == (Vector2)_currentTargetPoint.PointObjectTransform.position)
         {
             // Decides what to do when the platform has rotated to the target direction.
-            if (transform.rotation == _currentTargetPoint.PointObjectTransform.rotation)
+            if (_currentTargetPoint.RotationMode == TargetPoint.TargetPointRotationMode.NoRotation || transform.rotation == _currentTargetPoint.PointObjectTransform.rotation)
             {
                 // Waits until the specified duration has passed then changes target to next point on the list.
                 if (_timeToWaitTillNextPointLeft <= 0.0f)
@@ -124,7 +125,8 @@ public struct TargetPoint
     public enum TargetPointRotationMode
     {
         RotateDuringTravel,
-        RotateAtDestination
+        RotateAtDestination,
+        NoRotation
     }
 
     // The transform component on the GameObject used as a target point. The platform will aim to match its position and rotation.

@@ -29,6 +29,21 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Level/Scenes/IntermediateHole1.unity
     guid: 89ea165ba32834cb29c9d6e38e033249
+  - enabled: 1
+    path: Assets/Level/Scenes/IntermediateHole2.unity
+    guid: a346c94a2caf841a6a5e12fe7bef1122
+  - enabled: 1
+    path: Assets/Level/Scenes/IntermediateHole3.unity
+    guid: 17295e3fe3d644edd88421c9e0c92d31
+  - enabled: 1
+    path: Assets/Level/Scenes/ExtremeHole1.unity
+    guid: b9f4d290052f5404a8c668afcf48abad
+  - enabled: 1
+    path: Assets/Level/Scenes/ExtremeHole2.unity
+    guid: d0982d41092004516879820816169fd9
+  - enabled: 1
+    path: Assets/Level/Scenes/ExtremeHole3.unity
+    guid: 94162030336b14a6c9a42869a54a4b40
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0
