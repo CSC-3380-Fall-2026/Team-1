@@ -1,12 +1,12 @@
 <ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
-    <ui:VisualElement name="MainMenuRootVisualElement" style="flex-grow: 1; background-color: rgb(166, 166, 166); align-items: center; justify-content: space-around; align-self: stretch;">
-        <ui:Label text="ChronoShot" name="TitleLabel" style="-unity-text-align: middle-center; -unity-font-style: bold; font-size: 30px; min-width: 100%; max-width: 100%; min-height: 10%; max-height: 10%; justify-content: flex-start; align-self: center; position: absolute; top: 0%;"/>
+    <ui:VisualElement name="MainMenuRootVisualElement" style="flex-grow: 1; background-color: rgb(255, 255, 255); align-items: center; justify-content: space-around; align-self: stretch; background-repeat: no-repeat no-repeat; background-image: none; -unity-background-image-tint-color: rgb(255, 255, 255);">
+        <ui:Label text="ChronoShot" name="TitleLabel" style="-unity-text-align: middle-center; -unity-font-style: bold; font-size: 30px; min-width: 100%; max-width: 100%; min-height: 10%; max-height: 10%; justify-content: flex-start; align-self: center; position: absolute; top: 0%; color: rgb(0, 0, 0); -unity-text-outline-color: rgb(255, 56, 0); -unity-text-outline-width: 2px; -unity-font-definition: url(&quot;project://database/Assets/UI%20Toolkit/UnityThemes/UnityDefaultRuntimeTheme.tss?fileID=2230732570650464555&amp;guid=e13ebe1f4695c4a449c202a836585aa7&amp;type=3#NotInter-Regular&quot;); -unity-material: url(&quot;&quot;); background-repeat: no-repeat no-repeat; -unity-background-image-tint-color: rgb(255, 255, 255);"/>
         <ui:VisualElement name="MenuItemsContainerVisualElement" style="flex-grow: 1; min-width: 80%; max-width: 80%; justify-content: space-around; min-height: 50%; max-height: 50%; position: relative;">
-            <ui:Button text="Singleplayer" name="SingleplayerButton"/>
+            <ui:Button text="Singleplayer" name="SingleplayerButton" style="-unity-font-style: bold; background-color: rgb(11, 193, 76); color: rgb(0, 0, 0);"/>
             <ui:VisualElement name="MultiplayerContainerVisualElement" style="flex-grow: 0; flex-direction: row; min-width: auto; justify-content: space-between; align-items: stretch; align-self: auto; flex-shrink: 0; align-content: flex-start;">
                 <ui:VisualElement name="HostJoinButtonsContainerVisualElement" style="flex-grow: 1; flex-direction: row; display: flex;">
-                    <ui:Button text="Host LAN Game" name="HostLANGameButton" style="min-width: auto; max-width: none; align-items: stretch; align-self: auto; align-content: flex-start; flex-grow: 1; flex-shrink: 1;"/>
-                    <ui:Button text="Join LAN Game" name="JoinLANGameButton" style="min-width: auto; max-width: none; flex-grow: 1; flex-shrink: 1;"/>
+                    <ui:Button text="Host LAN Game" name="HostLANGameButton" style="min-width: auto; max-width: none; align-items: stretch; align-self: auto; align-content: flex-start; flex-grow: 1; flex-shrink: 1; -unity-font-style: bold; background-color: rgb(0, 129, 255);"/>
+                    <ui:Button text="Join LAN Game" name="JoinLANGameButton" style="min-width: auto; max-width: none; flex-grow: 1; flex-shrink: 1; -unity-font-style: bold; background-color: rgb(255, 162, 0);"/>
                 </ui:VisualElement>
                 <ui:VisualElement name="HostInformationContainerVisualElement" style="flex-grow: 1; flex-direction: row; align-items: stretch; justify-content: space-around; display: none;">
                     <ui:IntegerField label="" name="HostPortIntegerField" max-length="65536" placeholder-text="Port (e.g. 12345)" value="12345" style="min-width: 30%;"/>
@@ -20,10 +20,10 @@
                     <ui:Button text="Confirm" name="JoinConfirmButton" style="min-width: 22%;"/>
                 </ui:VisualElement>
             </ui:VisualElement>
-            <ui:Button text="Manage Player Profiles" name="ManagePlayerProfilesButton"/>
-            <ui:Button text="Leaderboard" name="LeaderboardButton"/>
-            <ui:Button text="Settings" name="SettingsButton"/>
-            <ui:Button text="Quit" name="QuitButton"/>
+            <ui:Button text="Manage Player Profiles" name="ManagePlayerProfilesButton" style="-unity-font-style: bold; background-color: rgb(230, 0, 234);"/>
+            <ui:Button text="Leaderboard" name="LeaderboardButton" style="-unity-font-style: bold; background-color: rgb(213, 206, 11);"/>
+            <ui:Button text="Settings" name="SettingsButton" style="-unity-font-style: bold;"/>
+            <ui:Button text="Quit" name="QuitButton" style="-unity-font-style: bold; background-color: rgb(234, 0, 0);"/>
         </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>
