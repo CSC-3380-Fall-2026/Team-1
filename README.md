@@ -91,7 +91,7 @@ A [web server](https://github.com/isometrc/ChronoShot-WebServer.git) is needed t
   - Install Git.
 - Unity
   - Download [Unity Hub.](https://unity.com/download)
-  - From Unity Hub, install editor version 6.000.3 LTS.
+  - From Unity Hub, install editor version 6.000.3.24f1 LTS.
 
 ## Opening the Project in the Editor
 1. Clone the repository to a preferred location.
