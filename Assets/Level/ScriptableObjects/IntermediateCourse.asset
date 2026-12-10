@@ -14,10 +14,22 @@ MonoBehaviour:
   m_EditorClassIdentifier: ChronoShot::Course
   CourseName: Intermediate Course
   Holes:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  CoursePreviewImages: []
-  CourseDescription: More challenging.
+  - {fileID: 11400000, guid: 67ea16a83505d4c68890f1c613599f61, type: 2}
+  - {fileID: 11400000, guid: f49925c3b6eda470993f3a0b39a5dc3c, type: 2}
+  - {fileID: 11400000, guid: ebaef7cf6771547bb9388380923eb2f3, type: 2}
+  CoursePreviewImages:
+  - {fileID: 2800000, guid: 7d8508256d9a14ca0a46395f3087fc52, type: 3}
+  - {fileID: 2800000, guid: 195fb9045e9b543e0a879a3081c81e0b, type: 3}
+  - {fileID: 2800000, guid: 02e232ddd164c4e5c80c69feb0f1c7de, type: 3}
+  - {fileID: 2800000, guid: 2ea90ddfef16a44b39b093985a956375, type: 3}
+  - {fileID: 2800000, guid: b8cb01eaca7c14063a0f0d89a8d03f10, type: 3}
+  - {fileID: 2800000, guid: 4f0dc2cba258e437dab0e3ac89ebdeb8, type: 3}
+  - {fileID: 2800000, guid: b7f61825aab7d4256a7405c2eedacfa9, type: 3}
+  - {fileID: 2800000, guid: 8ba4710a7e1e942979f831544d44fddd, type: 3}
+  - {fileID: 2800000, guid: 0da8429613666470f8d5348e19a08446, type: 3}
+  - {fileID: 2800000, guid: 4748cacb46e9649d5a4499fab778f69a, type: 3}
+  CourseDescription: The Intermediate Course challenges players with more complex
+    terrain, moving platforms, and strategically placed obstacles. Players must demonstrate
+    greater precision, timing, and strategic thinking to navigate each hole successfully.
   MaxPlayers: 4
-  Difficulty: 3
+  Difficulty: 5

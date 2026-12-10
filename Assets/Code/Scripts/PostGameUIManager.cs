@@ -32,14 +32,25 @@ public class PostGameUIManager : MonoBehaviour
         mainMenuButton.UnregisterCallback<ClickEvent>(HandleMainMenuButtonClicked);
         mainMenuButton.RegisterCallback<ClickEvent>(HandleMainMenuButtonClicked);
 
+        // Links the 'back to lobby' button to its handler function.
+        Button lobbyButton = _UIDocumentComponent.rootVisualElement.Query<Button>("LobbyButton");
+
         // Links the results upload button to its handler function and initializes its accessibility based on host/client status.
         Button uploadToLeaderboardButton = _UIDocumentComponent.rootVisualElement.Query<Button>("SendToLeaderboardButton");
+
+        // Some buttons should only be available to the host.
         if (NetworkManager.Singleton.IsHost)
         {
             uploadToLeaderboardButton.UnregisterCallback<ClickEvent>(HandleUploadToLeaderboardButtonClicked);
             uploadToLeaderboardButton.RegisterCallback<ClickEvent>(HandleUploadToLeaderboardButtonClicked);
+
+            lobbyButton.UnregisterCallback<ClickEvent>(HandleLobbyButtonClicked);
+            lobbyButton.RegisterCallback<ClickEvent>(HandleLobbyButtonClicked);
         } else
+        {
             uploadToLeaderboardButton.SetEnabled(false);
+            lobbyButton.SetEnabled(false);
+        }
 
         // links the hole selection dropdown with its value-change-handler function.
         DropdownField holeSelectDropdownField = _UIDocumentComponent.rootVisualElement.Query<DropdownField>("HoleSelectDropdownField");
@@ -192,6 +203,24 @@ public class PostGameUIManager : MonoBehaviour
         // Only want to allow the results to be sent once, so the button is disabled when it is first clicked.
         Button uploadToLeaderboardButton = _UIDocumentComponent.rootVisualElement.Query<Button>("SendToLeaderboardButton");
         uploadToLeaderboardButton.SetEnabled(false);
+    }
+
+    /// <summary>
+    /// Handles the click event raised when the 'back to lobby' button is clicked.
+    /// Resets the game state to what is expected when first starting a lobby and moves clients to the lobby.
+    /// </summary>
+    /// <param name="clickEventInfo">Contains information about the click event.</param>
+    void HandleLobbyButtonClicked(ClickEvent clickEventInfo)
+    {
+        // Only the host should be able to click the lobby button.
+        if (!NetworkManager.Singleton.IsHost && !NetworkManager.Singleton.IsServer)
+        {
+            Debug.LogError("Non-host/server client tried to move the client back to the lobby. Not permitted.");
+            return;
+        }
+
+        GameMaster.Instance.InitializeNewGameStateRPC();
+        NetworkManager.Singleton.SceneManager.LoadScene("Lobby", LoadSceneMode.Single);
     }
 
     /// <summary>
