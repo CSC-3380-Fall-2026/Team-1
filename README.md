@@ -118,7 +118,7 @@ A [web server](https://github.com/isometrc/ChronoShot-WebServer.git) is needed t
 
 Run the following commands from the directory containing the Team-1 and ChronoShot folders, not from inside the Team-1 folder. Replace the Unity Editor path with the actual installation path on your computer.
 > [!IMPORTANT]
-> The game files take a while to build and the process happens silently (no output to terminal). Check the build.log in the working directory to see when it's done. 
+> The game files take a while to build and the process happens silently (no output to terminal). Check the build.log in the working directory to see when it's done (look for "Exiting batchmode successfully now!" at the end). 
 
   #### Windows
   ```bat
